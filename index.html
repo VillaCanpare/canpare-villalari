@@ -15,14 +15,14 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #e8eee5;
-    color: #263b2d;
+    color: #26382b;
 }
 
 header {
-    background: #345541;
+    background: #294735;
     color: white;
     text-align: center;
-    padding: 30px 15px;
+    padding: 28px 15px;
 }
 
 header h1 {
@@ -34,120 +34,131 @@ header p {
     margin-bottom: 0;
 }
 
-.villa-secim {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 25px 10px;
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
 }
 
-.villa-secim button {
-    background: #52785d;
+.villa-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.villa-buttons button {
+    background: #496b50;
     color: white;
     border: none;
-    padding: 14px 30px;
-    border-radius: 10px;
+    padding: 13px 28px;
+    border-radius: 9px;
     font-size: 17px;
     cursor: pointer;
 }
 
-.villa-secim button:hover {
-    background: #263f30;
+.villa-buttons button:hover {
+    background: #294735;
 }
 
 #bilgi {
-    max-width: 850px;
-    margin: 10px auto;
-    padding: 25px;
     background: white;
-    border-radius: 15px;
+    padding: 22px;
+    border-radius: 12px;
     text-align: center;
-    line-height: 1.9;
+    margin-bottom: 25px;
 }
 
-#bilgi h2 {
-    color: #345541;
-    font-size: 27px;
-}
-
-.ozellikler {
+.detaylar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px;
-    margin-top: 20px;
 }
 
-.ozellik {
-    background: #edf3eb;
+.detay {
+    background: #edf3ec;
     padding: 15px;
-    border-radius: 10px;
+    border-radius: 9px;
     font-weight: bold;
 }
 
-.galeri-baslik {
+h2 {
     text-align: center;
-    margin-top: 35px;
 }
 
-#galeri {
-    max-width: 1100px;
-    margin: 20px auto;
-    padding: 10px;
+.galeri {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
 }
 
-#galeri img {
+.galeri img {
     width: 100%;
-    height: 180px;
+    height: 210px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.2s;
 }
 
-#galeri img:hover {
-    transform: scale(1.03);
-}
-
-#buyukFoto {
+#modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.93);
-    z-index: 1000;
+    background: rgba(0,0,0,.92);
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    z-index: 10;
 }
 
-#buyukFoto img {
+#modal img {
     max-width: 95%;
-    max-height: 85vh;
+    max-height: 90%;
     object-fit: contain;
 }
 
-#buyukFoto button {
+#modal span {
     position: absolute;
-    top: 20px;
+    top: 15px;
     right: 25px;
-    font-size: 35px;
     color: white;
-    background: none;
-    border: none;
+    font-size: 40px;
     cursor: pointer;
 }
 
-footer {
-    background: #345541;
+.iletisim {
+    background: #294735;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 30px 15px;
     margin-top: 35px;
 }
 
+.iletisim a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 14px 22px;
+    margin: 8px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.arama {
+    background: #527b59;
+}
+
+.whatsapp {
+    background: #168b4b;
+}
+
+footer {
+    background: #203629;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
 </style>
 </head>
 
@@ -155,136 +166,113 @@ footer {
 
 <header>
     <h1>Canpare Villaları</h1>
-    <p>Konforlu ve keyifli bir tatil için</p>
+    <p>Huzurlu ve keyifli bir tatil sizi bekliyor</p>
 </header>
 
-<div class="villa-secim">
-    <button onclick="sec('A1')">Villa A1</button>
-    <button onclick="sec('A2')">Villa A2</button>
-    <button onclick="sec('B')">Villa B</button>
+<div class="container">
+
+    <div class="villa-buttons">
+        <button onclick="sec('A1')">Villa A1</button>
+        <button onclick="sec('A2')">Villa A2</button>
+        <button onclick="sec('B')">Villa B</button>
+    </div>
+
+    <div id="bilgi"></div>
+
+    <h2>Fotoğraf Galerisi</h2>
+    <div class="galeri" id="galeri"></div>
+
 </div>
 
-<div id="bilgi">
-    <h2>Canpare Villaları</h2>
-    <p>İncelemek istediğiniz villayı seçin.</p>
-</div>
+<div class="iletisim">
+    <h2>Bizimle İletişime Geçin</h2>
+    <p>Rezervasyon ve bilgi için bize ulaşabilirsiniz.</p>
 
-<h2 class="galeri-baslik" id="galeriBaslik">Villa Fotoğrafları</h2>
+    <a class="arama" href="tel:+905053720064">
+        📞 Bizi Arayın
+    </a>
 
-<div id="galeri"></div>
+    <a class="whatsapp"
+       href="https://wa.me/905053720064"
+       target="_blank"
+       rel="noopener">
+        🟢 WhatsApp'tan Yazın
+    </a>
 
-<div id="buyukFoto" onclick="kapat()">
-    <button onclick="kapat()">×</button>
-    <img id="buyukResim" src="" alt="Villa fotoğrafı">
+    <p>Telefon: 0505 372 00 64</p>
 </div>
 
 <footer>
-    <p>© Canpare Villaları</p>
+    © Canpare Villaları
 </footer>
+
+<div id="modal" onclick="kapat()">
+    <span>×</span>
+    <img id="buyukResim" alt="Villa fotoğrafı">
+</div>
 
 <script src="fotolar.js"></script>
 
 <script>
-
-const villalar = {
-    A1: {
-        ad: "Villa A1",
-        kapasite: "6 Kişilik",
-        yatak: "2 Çift Kişilik + 2 Tek Kişilik",
-        yatakSayisi: "4 Yatak Odası"
-    },
-
-    A2: {
-        ad: "Villa A2",
-        kapasite: "6 Kişilik",
-        yatak: "2 Çift Kişilik + 2 Tek Kişilik",
-        yatakSayisi: "4 Yatak Odası"
-    },
-
-    B: {
-        ad: "Villa B",
-        kapasite: "8 Kişilik",
-        yatak: "3 Çift Kişilik + 2 Tek Kişilik",
-        yatakSayisi: "4 Yatak Odası"
-    }
-};
-
 function sec(villa) {
-
-    const bilgi = villalar[villa];
+    const kisi = villa === "B" ? 8 : 6;
+    const cift = villa === "B" ? 3 : 2;
+    const tek = 2;
 
     document.getElementById("bilgi").innerHTML = `
-        <h2>${bilgi.ad}</h2>
-
-        <div class="ozellikler">
-
-            <div class="ozellik">
-                👨‍👩‍👧‍👦 ${bilgi.kapasite}
-            </div>
-
-            <div class="ozellik">
-                🛏️ ${bilgi.yatak}
-            </div>
-
-            <div class="ozellik">
-                🏠 ${bilgi.yatakSayisi}
-            </div>
-
-            <div class="ozellik">
-                🚿 3 Banyo/Tuvalet
-            </div>
-
-            <div class="ozellik">
-                🚽 1 Merdiven Altı Tuvalet
-            </div>
-
-            <div class="ozellik">
-                🛁 1 Jakuzi
-            </div>
-
+        <h2>Villa ${villa}</h2>
+        <div class="detaylar">
+            <div class="detay">👨‍👩‍👧‍👦 ${kisi} Kişilik</div>
+            <div class="detay">🛏️ ${cift} Çift Kişilik Yatak</div>
+            <div class="detay">🛏️ ${tek} Tek Kişilik Yatak</div>
+            <div class="detay">🏠 4 Yatak Odası</div>
+            <div class="detay">🚿 3 Banyo/Tuvalet</div>
+            <div class="detay">🚽 1 Merdiven Altı Tuvalet</div>
+            <div class="detay">🛁 1 Jakuzi</div>
         </div>
     `;
 
-    document.getElementById("galeriBaslik").innerText =
-        bilgi.ad + " Fotoğrafları";
+    galeriYukle(villa);
+}
 
+function galeriYukle(villa) {
     const galeri = document.getElementById("galeri");
     galeri.innerHTML = "";
 
-    const fotolar = (window.villaFotolari || []).filter(yol =>
-        yol.split("/").includes(villa)
-    );
+    let liste = [];
 
-    if (fotolar.length === 0) {
-        galeri.innerHTML =
-            "<p>Bu villaya ait fotoğraf bulunamadı.</p>";
-        return;
+    if (typeof fotolar !== "undefined") {
+        liste = fotolar;
+    } else if (window.fotolar) {
+        liste = window.fotolar;
     }
 
-    fotolar.forEach(yol => {
+    liste.forEach(item => {
+        const yol = typeof item === "string"
+            ? item
+            : (item.src || item.path || item.url || "");
+
+        if (!yol || !yol.includes("fotograflar/" + villa + "/")) return;
 
         const img = document.createElement("img");
-
         img.src = yol;
-        img.alt = bilgi.ad + " fotoğrafı";
+        img.alt = "Villa " + villa;
         img.loading = "lazy";
 
         img.onclick = function() {
             document.getElementById("buyukResim").src = yol;
-            document.getElementById("buyukFoto").style.display = "flex";
+            document.getElementById("modal").style.display = "flex";
         };
 
         galeri.appendChild(img);
-
     });
-
 }
 
 function kapat() {
-    document.getElementById("buyukFoto").style.display = "none";
-    document.getElementById("buyukResim").src = "";
+    document.getElementById("modal").style.display = "none";
 }
 
+sec("A1");
 </script>
 
 </body>
