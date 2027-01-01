@@ -7,9 +7,7 @@
 <title>Canpare Villaları</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -25,14 +23,7 @@ header {
     padding: 28px 15px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 32px;
-}
-
-header p {
-    margin-bottom: 0;
-}
+header h1 { margin: 0; font-size: 32px; }
 
 .container {
     max-width: 1100px;
@@ -58,9 +49,7 @@ header p {
     cursor: pointer;
 }
 
-.villa-buttons button:hover {
-    background: #294735;
-}
+.villa-buttons button:hover { background: #294735; }
 
 #bilgi {
     background: white;
@@ -83,9 +72,7 @@ header p {
     font-weight: bold;
 }
 
-h2 {
-    text-align: center;
-}
+h2 { text-align: center; }
 
 .galeri {
     display: grid;
@@ -145,13 +132,8 @@ h2 {
     font-size: 17px;
 }
 
-.arama {
-    background: #527b59;
-}
-
-.whatsapp {
-    background: #168b4b;
-}
+.arama { background: #527b59; }
+.whatsapp { background: #168b4b; }
 
 footer {
     background: #203629;
@@ -217,14 +199,13 @@ footer {
 function sec(villa) {
     const kisi = villa === "B" ? 8 : 6;
     const cift = villa === "B" ? 3 : 2;
-    const tek = 2;
 
     document.getElementById("bilgi").innerHTML = `
         <h2>Villa ${villa}</h2>
         <div class="detaylar">
             <div class="detay">👨‍👩‍👧‍👦 ${kisi} Kişilik</div>
             <div class="detay">🛏️ ${cift} Çift Kişilik Yatak</div>
-            <div class="detay">🛏️ ${tek} Tek Kişilik Yatak</div>
+            <div class="detay">🛏️ 2 Tek Kişilik Yatak</div>
             <div class="detay">🏠 4 Yatak Odası</div>
             <div class="detay">🚿 3 Banyo/Tuvalet</div>
             <div class="detay">🚽 1 Merdiven Altı Tuvalet</div>
@@ -239,25 +220,19 @@ function galeriYukle(villa) {
     const galeri = document.getElementById("galeri");
     galeri.innerHTML = "";
 
-    let liste = [];
+    const liste = window.villaFotolari || [];
 
-    if (typeof fotolar !== "undefined") {
-        liste = fotolar;
-    } else if (window.fotolar) {
-        liste = window.fotolar;
-    }
-
-    liste.forEach(item => {
-        const yol = typeof item === "string"
-            ? item
-            : (item.src || item.path || item.url || "");
-
-        if (!yol || !yol.includes("fotograflar/" + villa + "/")) return;
+    liste.forEach(yol => {
+        if (!yol.startsWith("fotograflar/" + villa + "/")) return;
 
         const img = document.createElement("img");
         img.src = yol;
         img.alt = "Villa " + villa;
         img.loading = "lazy";
+
+        img.onerror = function() {
+            this.style.display = "none";
+        };
 
         img.onclick = function() {
             document.getElementById("buyukResim").src = yol;
