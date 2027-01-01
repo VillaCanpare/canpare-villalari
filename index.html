@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canpare Villaları</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf4ee;
+    color: #234536;
+    text-align: center;
+}
+header {
+    background: #245b45;
+    color: white;
+    padding: 35px;
+}
+button {
+    background: #245b45;
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+button:hover { background: #387b5c; }
+#bilgi {
+    background: white;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 1.8;
+    text-transform: capitalize;
+}
+#galeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 10px;
+}
+#galeri img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+}
+#buyukFoto {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+#buyukFoto img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+#buyukFoto span {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+footer {
+    background: #245b45;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>CANPARE VİLLALARI</h1>
+    <p>Hayalinizdeki Tatil Burada!</p>
+</header>
+
+<h2>Villalarımız</h2>
+
+<button onclick="sec('A1')">Villa A1</button>
+<button onclick="sec('A2')">Villa A2</button>
+<button onclick="sec('B')">Villa B</button>
+
+<div id="bilgi">
+    <h2>Hoş Geldiniz!</h2>
+    <p>Bilgilerini Görmek İstediğiniz Villayı Seçin.</p>
+</div>
+
+<div id="galeri"></div>
+
+<div id="buyukFoto" onclick="kapat()">
+    <span>×</span>
+    <img id="buyukResim" src="" alt="Büyük fotoğraf">
+</div>
+
+<script src="fotolar.js"></script>
+
+<script>
+function sec(villa) {
+    let ortak = `
+    <p>🛏️ 4 Yatak Odası</p>
+    <p>🚿 3 Banyo</p>
+    <p>🚽 1 Tuvalet</p>
+    <p>🚽 1 Merdiven Altı Tuvalet</p>
+    <p>🛁 1 Jakuzi</p>
+    `;
+
+    let bilgiler = {
+        A1: `<h2>Villa Canpare A1</h2>${ortak}
+        <p>2 Çift Kişilik Yatak</p>
+        <p>2 Tek Kişilik Yatak</p>
+        <h3>6 Kişilik</h3>`,
+        A2: `<h2>Villa Canpare A2</h2>${ortak}
+        <p>2 Çift Kişilik Yatak</p>
+        <p>2 Tek Kişilik Yatak</p>
+        <h3>6 Kişilik</h3>`,
+        B: `<h2>Villa Canpare B</h2>${ortak}
+        <p>3 Çift Kişilik Yatak</p>
+        <p>2 Tek Kişilik Yatak</p>
+        <h3>8 Kişilik</h3>`
+    };
+
+    document.getElementById("bilgi").innerHTML = bilgiler[villa];
+
+    let galeri = document.getElementById("galeri");
+    galeri.innerHTML = "";
+
+    let fotolar = (window.villaFotolari || []).filter(yol =>
+        yol.split("/").includes(villa)
+    );
+
+    if (fotolar.length === 0) {
+        galeri.innerHTML = "<p>Fotoğraf bulunamadı. Fotoğraf listesini kontrol et.</p>";
+        return;
+    }
+
+    fotolar.forEach(yol => {
+        let img = document.createElement("img");
+        img.src = yol;
+        img.alt = villa + " fotoğrafı";
+
+        img.onclick = function() {
+            document.getElementById("buyukResim").src = yol;
+            document.getElementById("buyukFoto").style.display = "flex";
+        };
+
+        galeri.appendChild(img);
+    });
+}
+
+function kapat() {
+    document.getElementById("buyukFoto").style.display = "none";
+}
+</script>
+
+<footer>
+    <p>Canpare Villaları © 2027</p>
+</footer>
+
+</body>
+</html>
